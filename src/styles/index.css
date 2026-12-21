@@ -1,0 +1,97 @@
+@import '@fontsource-variable/playfair-display/wght.css';
+@import '@fontsource-variable/playfair-display/wght-italic.css';
+@import '@fontsource-variable/montserrat/wght.css';
+@import 'tailwindcss';
+
+/*
+ * Paleta extraída dos arquivos oficiais (pasta LOGO PNG / IDENTIDADE TRATO no Drive)
+ * ink   #101920  — azul quase preto (logo principal)
+ * slate #425563  — azul acinzentado (logo / símbolo)
+ * stone #8d8a85  — cinza quente
+ * sand  #c3bfb6  — areia
+ * cream #ebe7e0  — off-white dos posts de identidade
+ */
+@theme {
+  --color-ink: #101920;
+  --color-ink-2: #18222b;
+  --color-slate: #425563;
+  --color-slate-soft: #5b6c79;
+  --color-stone: #8d8a85;
+  --color-sand: #c3bfb6;
+  --color-cream: #ebe7e0;
+  --color-paper: #f4f2ed;
+
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
+
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-ink font-sans text-cream antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-sand text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sand);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Rótulo em caixa alta espaçada, como "AGÊNCIA DIGITAL" no logotipo */
+  .eyebrow {
+    @apply font-sans text-[0.68rem] font-semibold tracking-[0.32em] uppercase;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12;
+  }
+  /* Textura de grão, coerente com o degradê oficial */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@utility animate-spin-slow {
+  animation: spin-slow 28s linear infinite;
+}
+@utility animate-marquee {
+  animation: marquee 38s linear infinite;
+}
