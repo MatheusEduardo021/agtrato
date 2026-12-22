@@ -72,14 +72,14 @@ Fonte dos contatos: <https://linktr.ee/AGTRATO>
 - Stephanie Varela: WhatsApp (83) 99830-4460
 - Localização: link do Google Maps do Linktree (Manaíra, João Pessoa — PB)
 
-### Portfólio (pendente)
-**Os arquivos do Google Drive recebidos não trazem fotografias nem vídeos de trabalhos**, só a identidade visual. Por isso a galeria mostra **espaços reservados**. Eles levam a marcação "Inserir foto/vídeo/story", e um aviso aparece acima da galeria. O aviso some sozinho quando não houver mais nenhum espaço reservado.
+### Portfólio
+A galeria tem 4 fotografias, 2 vídeos de storymaker e 1 vídeo no quadro de cinema (`cinema: true`).
 
 Para adicionar trabalhos reais:
 
 1. Copie as fotos para `src/assets/images/portfolio/`. Use JPG ou PNG em alta qualidade: o build gera AVIF/WebP otimizados.
 2. Copie os vídeos (MP4 H.264, de preferência até ~15 MB) para `src/assets/videos/`, junto com uma imagem de capa.
-3. Em `src/data/portfolio.ts`, importe e troque os itens `placeholder`:
+3. Em `src/data/portfolio.ts`, importe os arquivos e adicione os itens à lista:
 
 ```ts
 import ensaio01 from '../assets/images/portfolio/ensaio-01.jpg?picture'
@@ -129,8 +129,6 @@ Não usados: mockups de camiseta, caneca e caderno (não representam serviços d
 
 ## Pendências
 
-- [ ] Fotografias e vídeos reais para o portfólio (`src/data/portfolio.ts`)
-- [ ] Imagens reais para os três serviços (`src/data/services.ts`)
 - [ ] Fotos da equipe/bastidores para a seção Sobre, se houver
 - [ ] Licença web da fonte Kenoky (opcional)
 - [ ] Domínio definitivo: depois de publicar, colocar a URL absoluta em `og:image` no `index.html`

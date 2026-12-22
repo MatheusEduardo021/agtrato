@@ -12,13 +12,15 @@ import { aspectClass } from './aspect'
 interface LightboxProps {
   items: PortfolioItem[]
   index: number | null
+  /** Toca o vídeo ao abrir (a pessoa clicou nele); ao navegar pelas setas, fica parado */
+  autoPlay: boolean
   onClose: () => void
   onChange: (index: number) => void
 }
 
 const ease = [0.22, 1, 0.36, 1] as const
 
-export function Lightbox({ items, index, onClose, onChange }: LightboxProps) {
+export function Lightbox({ items, index, autoPlay, onClose, onChange }: LightboxProps) {
   const open = index !== null
   const closeRef = useRef<HTMLButtonElement>(null)
   const total = items.length
@@ -76,7 +78,7 @@ export function Lightbox({ items, index, onClose, onChange }: LightboxProps) {
                 transition={{ duration: 0.45, ease }}
                 onClick={(e) => e.stopPropagation()}
               >
-                <LightboxMedia item={item} />
+                <LightboxMedia item={item} autoPlay={autoPlay} />
               </motion.div>
             </AnimatePresence>
 
@@ -98,7 +100,7 @@ export function Lightbox({ items, index, onClose, onChange }: LightboxProps) {
   )
 }
 
-function LightboxMedia({ item }: { item: PortfolioItem }) {
+function LightboxMedia({ item, autoPlay }: { item: PortfolioItem; autoPlay: boolean }) {
   const box = 'max-h-[calc(100svh-11rem)] max-w-full'
   if (item.type === 'image') {
     return (
@@ -115,9 +117,9 @@ function LightboxMedia({ item }: { item: PortfolioItem }) {
     return (
       <video
         src={item.src}
-        poster={item.poster?.img.src}
+        poster={item.poster.img.src}
         controls
-        autoPlay
+        autoPlay={autoPlay}
         playsInline
         preload="metadata"
         className={`${box} h-auto w-auto`}

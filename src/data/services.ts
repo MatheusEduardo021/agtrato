@@ -1,5 +1,7 @@
 import type { Service } from '../types'
 import fotoFotografia from '../assets/images/fotografia-cirurgia.jpg?picture'
+import filme from '../assets/videos/gala-de-novela.mp4'
+import filmeCapa from '../assets/videos/gala-de-novela-capa.jpg?picture'
 import story01 from '../assets/images/stories/story-01.jpg?picture'
 import story02 from '../assets/images/stories/story-02.jpg?picture'
 import story03 from '../assets/images/stories/story-03.jpg?picture'
@@ -33,6 +35,11 @@ export const services: Service[] = [
     title: 'Produção de vídeos',
     tagline: 'Movimento, som e narrativa a favor da sua marca.',
     frame: 'film',
+    video: {
+      src: filme,
+      poster: filmeCapa,
+      alt: 'Vídeo vertical de um homem de smoking preto e gravata-borboleta verde, em poses e detalhes de cena',
+    },
     items: [
       'Vídeos institucionais',
       'Conteúdo audiovisual',

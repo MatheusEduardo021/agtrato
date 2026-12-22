@@ -32,6 +32,15 @@ export interface Service {
   imageAlt?: string
   /** Sequência de stories (só para o quadro `story`): vira um carrossel tocável */
   stories?: StorySlide[]
+  /** Vídeo vertical (só para o quadro `film`): toca dentro do quadro de cinema */
+  video?: ServiceVideo
+}
+
+export interface ServiceVideo {
+  /** MP4 (H.264) 9:16 */
+  src: string
+  poster: Picture
+  alt: string
 }
 
 export interface StorySlide {
@@ -56,13 +65,18 @@ interface PortfolioBase {
 export interface PortfolioImage extends PortfolioBase {
   type: 'image'
   image: Picture
+  /** Ponto de foco do corte na galeria (object-position). Padrão: centro */
+  focus?: string
 }
 
 export interface PortfolioVideo extends PortfolioBase {
   type: 'video'
   /** URL do arquivo de vídeo (mp4/webm), importado de src/assets/videos */
   src: string
-  poster?: Picture
+  /** Capa: aparece antes de tocar */
+  poster: Picture
+  /** Exibe no quadro de cinema (FilmReel) em vez do card comum */
+  cinema?: boolean
 }
 
 /** Espaço reservado: aparece enquanto o material real não é adicionado */

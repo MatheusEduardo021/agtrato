@@ -6,8 +6,6 @@ import { Button } from '../../components/Button/Button'
 import { PortfolioGallery } from '../../components/PortfolioGallery/PortfolioGallery'
 import { InstagramIcon } from '../../components/Icons/BrandIcons'
 
-const hasPlaceholders = portfolio.some((i) => i.type === 'placeholder')
-
 export function Portfolio() {
   return (
     <section
@@ -36,17 +34,6 @@ export function Portfolio() {
             </p>
           </Reveal>
         </div>
-
-        {hasPlaceholders && (
-          <p
-            role="note"
-            className="mb-10 rounded-sm border border-dashed border-slate/50 bg-paper px-4 py-3 text-sm leading-relaxed text-slate"
-          >
-            <strong className="font-semibold">Conteúdo pendente:</strong> os espaços marcados aguardam as fotografias e
-            vídeos oficiais da agência. Edite <code className="font-mono text-xs">src/data/portfolio.ts</code> para
-            substituí-los.
-          </p>
-        )}
 
         <PortfolioGallery items={portfolio} />
 

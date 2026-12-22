@@ -1,4 +1,3 @@
-import { useRef } from 'react'
 import { motion } from 'motion/react'
 import { Maximize2, Play } from 'lucide-react'
 import type { PortfolioItem } from '../../types'
@@ -16,12 +15,7 @@ interface PortfolioCardProps {
 }
 
 export function PortfolioCard({ item, index, onOpen }: PortfolioCardProps) {
-  const videoRef = useRef<HTMLVideoElement>(null)
   const isVideo = item.type === 'video'
-
-  // Prévia do vídeo só no hover (economiza dados; nada é baixado antes disso)
-  const play = () => void videoRef.current?.play().catch(() => {})
-  const stop = () => videoRef.current?.pause()
 
   return (
     <motion.figure
@@ -35,34 +29,18 @@ export function PortfolioCard({ item, index, onOpen }: PortfolioCardProps) {
       <button
         type="button"
         onClick={onOpen}
-        onMouseEnter={isVideo ? play : undefined}
-        onMouseLeave={isVideo ? stop : undefined}
-        onFocus={isVideo ? play : undefined}
-        onBlur={isVideo ? stop : undefined}
         aria-label={`Ampliar: ${item.title} (${serviceLabels[item.category]})`}
         className={`relative block w-full cursor-zoom-in overflow-hidden bg-ink-2 ${aspectClass[item.aspect]}`}
       >
         <div className="absolute inset-0 transition-transform duration-[1.2s] ease-cinema group-hover:scale-[1.045]">
-          {item.type === 'image' && (
+          {item.type !== 'placeholder' && (
             <ResponsiveImage
-              picture={item.image}
+              picture={item.type === 'video' ? item.poster : item.image}
               alt={item.alt}
               sizes="(min-width: 1024px) 30vw, 50vw"
               className="block size-full"
               imgClassName="size-full object-cover"
-            />
-          )}
-          {item.type === 'video' && (
-            <video
-              ref={videoRef}
-              src={item.src}
-              poster={item.poster?.img.src}
-              muted
-              loop
-              playsInline
-              preload="none"
-              aria-hidden
-              className="size-full object-cover"
+              imgStyle={item.type === 'image' ? { objectPosition: item.focus } : undefined}
             />
           )}
           {item.type === 'placeholder' && (

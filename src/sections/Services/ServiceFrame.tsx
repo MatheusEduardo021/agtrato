@@ -3,11 +3,13 @@ import { motion, useReducedMotion } from 'motion/react'
 import type { Service } from '../../types'
 import { ResponsiveImage } from '../../components/ResponsiveImage/ResponsiveImage'
 import { MediaPlaceholder } from '../../components/PortfolioGallery/MediaPlaceholder'
+import { FilmReel } from '../../components/FilmReel/FilmReel'
 import { StoryCarousel } from './StoryCarousel'
 
 /** Cada serviço ganha um "quadro" com linguagem própria: foto, filme ou story. */
 export function ServiceFrame({ service, index }: { service: Service; index: number }) {
   if (service.frame === 'story' && service.stories?.length) return <StoryCarousel slides={service.stories} />
+  if (service.frame === 'film' && service.video) return <FilmReel video={service.video} />
 
   const media = service.image ? (
     <ResponsiveImage
