@@ -3,6 +3,7 @@ import { Maximize2, Play } from 'lucide-react'
 import type { PortfolioItem } from '../../types'
 import { serviceLabels } from '../../data/services'
 import { ResponsiveImage } from '../ResponsiveImage/ResponsiveImage'
+import { AutoplayPreview } from './AutoplayPreview'
 import { MediaPlaceholder } from './MediaPlaceholder'
 import { aspectClass } from './aspect'
 
@@ -11,10 +12,11 @@ const shortLabel = { fotografia: 'foto', video: 'vídeo', storymaker: 'story' } 
 interface PortfolioCardProps {
   item: PortfolioItem
   index: number
+  suspended: boolean
   onOpen: () => void
 }
 
-export function PortfolioCard({ item, index, onOpen }: PortfolioCardProps) {
+export function PortfolioCard({ item, index, suspended, onOpen }: PortfolioCardProps) {
   const isVideo = item.type === 'video'
 
   return (
@@ -43,6 +45,7 @@ export function PortfolioCard({ item, index, onOpen }: PortfolioCardProps) {
               imgStyle={item.type === 'image' ? { objectPosition: item.focus } : undefined}
             />
           )}
+          {item.type === 'video' && item.autoplay && <AutoplayPreview src={item.src} suspended={suspended} />}
           {item.type === 'placeholder' && (
             <MediaPlaceholder variant={index} label={`Inserir ${shortLabel[item.category]}`} />
           )}

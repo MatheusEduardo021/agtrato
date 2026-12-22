@@ -49,7 +49,7 @@ export function FilmReel({ video, caption, compact = false, onExpand, suspended 
     if (!el) return
     if (!el.paused) return el.pause()
     // um vídeo por vez, para os sons não se misturarem
-    document.querySelectorAll('video').forEach((other) => other !== el && other.pause())
+    document.querySelectorAll<HTMLVideoElement>('video:not([data-preview])').forEach((other) => other !== el && other.pause())
     void el.play().catch(() => {})
   }
 

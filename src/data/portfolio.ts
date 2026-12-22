@@ -38,7 +38,7 @@ import video01Capa from '../assets/videos/video-01-capa.jpg?picture'
  */
 export const portfolio: PortfolioItem[] = [
   { id: 'sanfoneiro', type: 'image', category: 'fotografia', aspect: 'portrait', title: 'Retrato com sanfona', alt: 'Músico sorrindo, de óculos com lentes laranja e microfone de cabeça, tocando sanfona contra fundo preto', image: sanfoneiro },
-  { id: 'storymaker-01', type: 'video', category: 'storymaker', aspect: 'story', title: 'Brilho em verde', alt: 'Vídeo vertical de uma mulher com vestido verde bordado, colar e brincos, em retratos e detalhes', src: story01, poster: story01Capa },
+  { id: 'storymaker-01', type: 'video', category: 'storymaker', aspect: 'story', title: 'Brilho em verde', alt: 'Vídeo vertical de uma mulher com vestido verde bordado, colar e brincos, em retratos e detalhes', src: story01, poster: story01Capa, autoplay: true },
   { id: 'retrato-pet', type: 'image', category: 'fotografia', aspect: 'portrait', title: 'Retrato com pet', alt: 'Mulher sorrindo, de vestido verde e joias com pedras verdes, abraçada a um cachorro de pelo caramelo', image: retratoPet, focus: '50% 25%' },
   { id: 'vestido-verde', type: 'image', category: 'fotografia', aspect: 'portrait', title: 'Retrato', alt: 'Mulher com vestido verde de brilho e ombros à mostra, olhando por cima do ombro diante de um painel de madeira', image: vestidoVerde },
   { id: 'storymaker-02', type: 'video', category: 'storymaker', aspect: 'story', title: 'Ensaio em vermelho', alt: 'Vídeo vertical de uma mulher com vestido longo vermelho posando em um ambiente interno', src: story02, poster: story02Capa },

@@ -113,7 +113,13 @@ export function PortfolioGallery({ items }: { items: PortfolioItem[] }) {
                       onOpen={() => openItem(index)}
                     />
                   ) : (
-                    <PortfolioCard key={`${filter}-${item.id}`} item={item} index={index} onOpen={() => openItem(index)} />
+                    <PortfolioCard
+                      key={`${filter}-${item.id}`}
+                      item={item}
+                      index={index}
+                      suspended={active !== null}
+                      onOpen={() => openItem(index)}
+                    />
                   )
                 )}
               </AnimatePresence>

@@ -75,6 +75,8 @@ export interface PortfolioVideo extends PortfolioBase {
   src: string
   /** Capa: aparece antes de tocar */
   poster: Picture
+  /** Toca sozinho e sem som na galeria (os demais só tocam no play) */
+  autoplay?: boolean
   /** Exibe no quadro de cinema (FilmReel) em vez do card comum */
   cinema?: boolean
 }
