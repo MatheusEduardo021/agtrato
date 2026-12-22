@@ -28,6 +28,15 @@ export interface Service {
   frame: 'photo' | 'film' | 'story'
   /** Imagem real do serviço — opcional até o material ser enviado */
   image?: Picture
+  /** Texto alternativo da imagem (acessibilidade). */
+  imageAlt?: string
+  /** Sequência de stories (só para o quadro `story`): vira um carrossel tocável */
+  stories?: StorySlide[]
+}
+
+export interface StorySlide {
+  image: Picture
+  alt: string
 }
 
 export type PortfolioCategory = ServiceId
