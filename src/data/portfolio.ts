@@ -2,7 +2,7 @@ import type { PortfolioItem } from '../types'
 import sanfoneiro from '../assets/images/portfolio/sanfoneiro.jpg?picture'
 import silhueta from '../assets/images/portfolio/silhueta-janela.jpg?picture'
 import vestidoVerde from '../assets/images/portfolio/vestido-verde.jpg?picture'
-import retratoNatal from '../assets/images/portfolio/retrato-natal.jpg?picture'
+import retratoPet from '../assets/images/portfolio/retrato-pet.jpg?picture'
 import story01 from '../assets/videos/storymaker-01.mp4'
 import story01Capa from '../assets/videos/storymaker-01-capa.jpg?picture'
 import story02 from '../assets/videos/storymaker-02.mp4'
@@ -39,7 +39,7 @@ import video01Capa from '../assets/videos/video-01-capa.jpg?picture'
 export const portfolio: PortfolioItem[] = [
   { id: 'sanfoneiro', type: 'image', category: 'fotografia', aspect: 'portrait', title: 'Retrato com sanfona', alt: 'Músico sorrindo, de óculos com lentes laranja e microfone de cabeça, tocando sanfona contra fundo preto', image: sanfoneiro },
   { id: 'storymaker-01', type: 'video', category: 'storymaker', aspect: 'story', title: 'Brilho em verde', alt: 'Vídeo vertical de uma mulher com vestido verde bordado, colar e brincos, em retratos e detalhes', src: story01, poster: story01Capa },
-  { id: 'retrato-natal', type: 'image', category: 'fotografia', aspect: 'portrait', title: 'Retrato de Natal', alt: 'Duas pessoas de roupa azul-escura sorrindo diante de uma cortina vermelha, entre árvores de Natal iluminadas', image: retratoNatal, focus: '50% 100%' },
+  { id: 'retrato-pet', type: 'image', category: 'fotografia', aspect: 'portrait', title: 'Retrato com pet', alt: 'Mulher sorrindo, de vestido verde e joias com pedras verdes, abraçada a um cachorro de pelo caramelo', image: retratoPet, focus: '50% 25%' },
   { id: 'vestido-verde', type: 'image', category: 'fotografia', aspect: 'portrait', title: 'Retrato', alt: 'Mulher com vestido verde de brilho e ombros à mostra, olhando por cima do ombro diante de um painel de madeira', image: vestidoVerde },
   { id: 'storymaker-02', type: 'video', category: 'storymaker', aspect: 'story', title: 'Ensaio em vermelho', alt: 'Vídeo vertical de uma mulher com vestido longo vermelho posando em um ambiente interno', src: story02, poster: story02Capa },
   { id: 'silhueta-janela', type: 'image', category: 'fotografia', aspect: 'portrait', title: 'Silhueta', alt: 'Silhueta de uma mulher de vestido diante de uma janela com vista para o mar', image: silhueta },

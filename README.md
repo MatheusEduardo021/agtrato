@@ -129,6 +129,5 @@ Não usados: mockups de camiseta, caneca e caderno (não representam serviços d
 
 ## Pendências
 
-- [ ] Fotos da equipe/bastidores para a seção Sobre, se houver
 - [ ] Licença web da fonte Kenoky (opcional)
 - [ ] Domínio definitivo: depois de publicar, colocar a URL absoluta em `og:image` no `index.html`

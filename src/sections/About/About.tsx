@@ -1,9 +1,10 @@
 import ecobag from '../../assets/images/ecobag-trato.jpg?picture'
 import postEssencia from '../../assets/images/post-essencia.jpg?picture'
 import { ResponsiveImage } from '../../components/ResponsiveImage/ResponsiveImage'
-import { SectionTitle } from '../../components/SectionTitle/SectionTitle'
+import { SectionLabel, SectionTitle } from '../../components/SectionTitle/SectionTitle'
 import { Reveal } from '../../components/Reveal/Reveal'
 import { sectionIds } from '../../data/site'
+import { Founders } from './Founders'
 
 const pillars = ['Fotos', 'Vídeos', 'Storymaker']
 
@@ -14,12 +15,15 @@ export function About() {
       aria-labelledby="sobre-title"
       className="relative bg-paper py-24 text-ink sm:py-32 lg:py-44"
     >
-      <div className="container-page grid gap-16 lg:grid-cols-12 lg:gap-8">
+      <div className="container-page mb-8 lg:mb-10">
+        <SectionLabel index="01" label="Sobre a Trato" tone="dark" />
+      </div>
+      <Founders />
+
+      <div className="container-page mt-28 grid gap-16 sm:mt-36 lg:mt-48 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-7">
           <SectionTitle
             id="sobre-title"
-            index="01"
-            label="Sobre a Trato"
             tone="dark"
             title={
               <>
